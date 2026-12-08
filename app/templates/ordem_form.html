@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block titulo %}Nova ordem{% endblock %}
+{% block conteudo %}
+<form method="post" class="cartao estreito">
+  <h1>Nova ordem de serviço</h1>
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <label>Cliente
+    <select name="cliente_id" required>
+      <option value="">Selecione</option>
+      {% for c in clientes %}<option value="{{ c.id }}" {% if valores.get('cliente_id') == c.id|string %}selected{% endif %}>{{ c.nome }}</option>{% endfor %}
+    </select>
+  </label>
+  <label>Equipamento <input name="equipamento" value="{{ valores.get('equipamento', '') }}" required></label>
+  <label>Defeito relatado <textarea name="defeito" rows="3" required>{{ valores.get('defeito', '') }}</textarea></label>
+  <label>Mão de obra (R$) <input name="mao_de_obra" inputmode="decimal" value="{{ valores.get('mao_de_obra', '') }}" placeholder="0,00"></label>
+  <button>Abrir ordem</button>
+  <a href="{{ url_for('ordens.listar') }}">Voltar</a>
+</form>
+{% endblock %}

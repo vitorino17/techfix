@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block titulo %}Cliente{% endblock %}
+{% block conteudo %}
+<form method="post" class="cartao estreito">
+  <h1>{{ "Editar cliente" if editando else "Novo cliente" }}</h1>
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <label>Nome <input name="nome" value="{{ valores.get('nome', '') }}" required></label>
+  <label>Telefone <input name="telefone" value="{{ valores.get('telefone', '') }}" required></label>
+  <label>E-mail <input type="email" name="email" value="{{ valores.get('email', '') }}"></label>
+  <button>Salvar</button>
+  <a href="{{ url_for('clientes.listar') }}">Voltar</a>
+</form>
+{% endblock %}

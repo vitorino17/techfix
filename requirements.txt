@@ -1,0 +1,4 @@
+Flask>=3.0
+PyMySQL[rsa]>=1.1
+gunicorn>=22
+pytest>=8.0

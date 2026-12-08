@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block titulo %}{% endblock %} · TechFix</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+</head>
+<body>
+  <header>
+    <strong class="marca">🔧 TechFix</strong>
+    {% if g.usuario %}
+    <nav>
+      {% for rota, nome in [('painel.inicio','Painel'), ('ordens.listar','Ordens'), ('clientes.listar','Clientes'), ('produtos.listar','Produtos')] %}
+      <a href="{{ url_for(rota) }}" {% if request.blueprint == rota.split('.')[0] %}class="ativo"{% endif %}>{{ nome }}</a>
+      {% endfor %}
+      {% if g.usuario.papel == 'admin' %}
+      <a href="{{ url_for('auth.usuarios') }}" {% if request.endpoint == 'auth.usuarios' %}class="ativo"{% endif %}>Usuários</a>
+      {% endif %}
+      <a href="{{ url_for('auth.senha') }}" {% if request.endpoint == 'auth.senha' %}class="ativo"{% endif %}>Minha senha</a>
+    </nav>
+    <form method="post" action="{{ url_for('auth.logout') }}" class="sair">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <button class="secundario">Sair</button>
+    </form>
+    {% endif %}
+  </header>
+  <main>
+    {% for categoria, mensagem in get_flashed_messages(with_categories=true) %}
+    <p class="aviso {{ categoria }}">{{ mensagem }}</p>
+    {% endfor %}
+    {% block conteudo %}{% endblock %}
+  </main>
+</body>
+</html>

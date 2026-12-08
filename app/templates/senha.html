@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block titulo %}Minha senha{% endblock %}
+{% block conteudo %}
+<form method="post" class="cartao estreito">
+  <h1>Alterar senha</h1>
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <label>Senha atual <input type="password" name="atual" autocomplete="current-password" required></label>
+  <label>Nova senha (mín. 10 caracteres, com letras e números)
+    <input type="password" name="nova" minlength="10" maxlength="128" autocomplete="new-password" required></label>
+  <label>Confirme a nova senha
+    <input type="password" name="confirmacao" minlength="10" maxlength="128" autocomplete="new-password" required></label>
+  <button>Salvar</button>
+  <a href="{{ url_for('painel.inicio') }}">Voltar</a>
+</form>
+{% endblock %}

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OS #{{ ordem.id }} · TechFix</title>
+  <style>
+    body { font-family: system-ui, sans-serif; color: #111; max-width: 700px; margin: 0 auto; padding: 1.5rem; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+    th, td { border: 1px solid #999; padding: .4rem .6rem; text-align: left; }
+    .total { text-align: right; font-size: 1.2rem; }
+    .assinaturas { display: flex; gap: 2rem; margin-top: 4rem; }
+    .assinaturas div { flex: 1; border-top: 1px solid #111; text-align: center; padding-top: .3rem; }
+    @media print { .sem-impressao { display: none; } body { padding: 0; } }
+  </style>
+  <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+</head>
+<body>
+  <p class="sem-impressao">
+    <button type="button" data-imprimir>Imprimir ou salvar em PDF</button>
+    <a href="{{ url_for('ordens.detalhe', id=ordem.id) }}">Voltar</a>
+  </p>
+  <h1>TechFix · Ordem de serviço #{{ ordem.id }}</h1>
+  <p><b>Data:</b> {{ ordem.criado_em|data }} · <b>Status:</b> {{ ordem.status }}</p>
+  <p><b>Cliente:</b> {{ ordem.cliente }}<br>
+     <b>Equipamento:</b> {{ ordem.equipamento }}<br>
+     <b>Defeito relatado:</b> {{ ordem.defeito }}</p>
+  <table>
+    <tr><th>Item</th><th>Qtd.</th><th>Unitário</th><th>Subtotal</th></tr>
+    {% for i in itens %}
+    <tr><td>{{ i.nome }}</td><td>{{ i.quantidade }}</td><td>{{ i.preco_unitario|moeda }}</td><td>{{ (i.quantidade * i.preco_unitario)|moeda }}</td></tr>
+    {% endfor %}
+    <tr><td colspan="3">Mão de obra</td><td>{{ ordem.mao_de_obra|moeda }}</td></tr>
+  </table>
+  <p class="total"><b>Total: {{ ordem.total|moeda }}</b></p>
+  <div class="assinaturas"><div>Cliente</div><div>Técnico responsável</div></div>
+</body>
+</html>

@@ -1,0 +1,17 @@
+<div class="rolagem">
+<table>
+  <tr><th>OS</th><th>Cliente</th><th>Equipamento</th><th>Status</th><th>Abertura</th><th>Total</th></tr>
+  {% for o in lista %}
+  <tr>
+    <td><a href="{{ url_for('ordens.detalhe', id=o.id) }}">#{{ o.id }}</a></td>
+    <td>{{ o.cliente }}</td>
+    <td>{{ o.equipamento }}</td>
+    <td><span class="selo {{ o.status.split()[0]|lower }}">{{ o.status }}</span></td>
+    <td>{{ o.criado_em|data }}</td>
+    <td>{{ o.total|moeda }}</td>
+  </tr>
+  {% else %}
+  <tr><td colspan="6">Nenhuma ordem encontrada.</td></tr>
+  {% endfor %}
+</table>
+</div>

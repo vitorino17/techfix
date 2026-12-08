@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block titulo %}Ordens{% endblock %}
+{% block conteudo %}
+<div class="topo"><h1>Ordens de serviço</h1><a class="botao" href="{{ url_for('ordens.nova') }}">Nova ordem</a></div>
+<form class="linha">
+  <select name="status">
+    <option value="">Todos os status</option>
+    {% for s in opcoes %}<option {% if s == status %}selected{% endif %}>{{ s }}</option>{% endfor %}
+  </select>
+  <button>Filtrar</button>
+</form>
+{% with lista = ordens %}{% include "_tabela_ordens.html" %}{% endwith %}
+{% endblock %}

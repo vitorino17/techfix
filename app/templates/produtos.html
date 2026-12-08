@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block titulo %}Produtos{% endblock %}
+{% block conteudo %}
+<div class="topo"><h1>Produtos e peças</h1><a class="botao" href="{{ url_for('produtos.formulario') }}">Novo produto</a></div>
+<form class="linha"><input name="q" value="{{ busca }}" placeholder="Buscar produto"><button>Buscar</button></form>
+<div class="rolagem">
+<table>
+  <tr><th>Nome</th><th>Preço</th><th>Estoque</th><th>Ações</th></tr>
+  {% for p in produtos %}
+  <tr>
+    <td>{{ p.nome }}</td><td>{{ p.preco|moeda }}</td>
+    <td>{{ p.estoque }}{% if p.estoque <= p.estoque_minimo %} <span class="selo cancelada">baixo</span>{% endif %}</td>
+    <td class="acoes">
+      <a href="{{ url_for('produtos.formulario', id=p.id) }}">Editar</a>
+      {% if g.usuario.papel == 'admin' %}
+      <form method="post" action="{{ url_for('produtos.excluir', id=p.id) }}" data-confirmar="Excluir este produto?">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button class="perigo">Excluir</button>
+      </form>
+      {% endif %}
+    </td>
+  </tr>
+  {% else %}
+  <tr><td colspan="4">Nenhum produto encontrado.</td></tr>
+  {% endfor %}
+</table>
+</div>
+{% endblock %}

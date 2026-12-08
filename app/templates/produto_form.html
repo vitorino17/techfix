@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block titulo %}Produto{% endblock %}
+{% block conteudo %}
+<form method="post" class="cartao estreito">
+  <h1>{{ "Editar produto" if editando else "Novo produto" }}</h1>
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <label>Nome <input name="nome" value="{{ valores.get('nome', '') }}" required></label>
+  <label>Preço (R$) <input name="preco" inputmode="decimal" value="{{ valores.get('preco', '') }}" placeholder="0,00" required></label>
+  <label>Estoque <input type="number" name="estoque" min="0" value="{{ valores.get('estoque', 0) }}" required></label>
+  <label>Estoque mínimo <input type="number" name="estoque_minimo" min="0" value="{{ valores.get('estoque_minimo', 2) }}" required></label>
+  <button>Salvar</button>
+  <a href="{{ url_for('produtos.listar') }}">Voltar</a>
+</form>
+{% endblock %}

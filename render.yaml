@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: techfix
+    runtime: python
+    plan: free
+    region: virginia
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn --preload "app:create_app()"
+    envVars:
+      - key: DATABASE_URL
+        sync: false   # o Render pede o valor na criação; nunca coloque a senha aqui
+      - key: ADMIN_EMAIL
+        sync: false   # e-mail do administrador, informado na criação
+      - key: ADMIN_PASSWORD
+        sync: false   # senha forte, informada na criação; nunca coloque aqui
+      - key: SECRET_KEY
+        generateValue: true   # o Render gera uma chave aleatória
+      - key: SEED_DEMO
+        value: "1"

@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block titulo %}OS #{{ ordem.id }}{% endblock %}
+{% block conteudo %}
+<div class="topo"><h1>OS #{{ ordem.id }}</h1><span class="selo {{ ordem.status.split()[0]|lower }}">{{ ordem.status }}</span></div>
+<div class="cartao">
+  <p><b>Cliente:</b> {{ ordem.cliente }}</p>
+  <p><b>Equipamento:</b> {{ ordem.equipamento }}</p>
+  <p><b>Defeito:</b> {{ ordem.defeito }}</p>
+  <p><b>Aberta em:</b> {{ ordem.criado_em|data }}</p>
+  <p><b>Mão de obra:</b> {{ ordem.mao_de_obra|moeda }}</p>
+  <p><b>Total:</b> {{ ordem.total|moeda }}</p>
+  <a class="botao" href="{{ url_for('ordens.imprimir', id=ordem.id) }}">Imprimir OS</a>
+</div>
+
+{% if ordem.status != 'Cancelada' %}
+<form method="post" action="{{ url_for('ordens.mudar_status', id=ordem.id) }}" class="linha">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <select name="status">{% for s in opcoes %}<option {% if s == ordem.status %}selected{% endif %}>{{ s }}</option>{% endfor %}</select>
+  <button>Atualizar status</button>
+</form>
+{% endif %}
+
+<h2>Peças usadas</h2>
+<div class="rolagem">
+<table>
+  <tr><th>Peça</th><th>Qtd.</th><th>Unitário</th><th></th></tr>
+  {% for i in itens %}
+  <tr>
+    <td>{{ i.nome }}</td><td>{{ i.quantidade }}</td><td>{{ i.preco_unitario|moeda }}</td>
+    <td>
+      {% if not encerrada %}
+      <form method="post" action="{{ url_for('ordens.remover_peca', id=ordem.id, item_id=i.id) }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button class="perigo">Remover</button>
+      </form>
+      {% endif %}
+    </td>
+  </tr>
+  {% else %}
+  <tr><td colspan="4">Nenhuma peça adicionada.</td></tr>
+  {% endfor %}
+</table>
+</div>
+
+{% if not encerrada %}
+<form method="post" action="{{ url_for('ordens.adicionar_peca', id=ordem.id) }}" class="linha">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <select name="produto_id" required>
+    <option value="">Escolha a peça</option>
+    {% for p in produtos %}<option value="{{ p.id }}">{{ p.nome }} ({{ p.estoque }})</option>{% endfor %}
+  </select>
+  <input type="number" name="quantidade" value="1" min="1" class="curto" aria-label="Quantidade">
+  <button>Adicionar</button>
+</form>
+{% endif %}
+{% endblock %}

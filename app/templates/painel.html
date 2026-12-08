@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block titulo %}Painel{% endblock %}
+{% block conteudo %}
+<h1>Olá, {{ g.usuario.nome }}</h1>
+<div class="grade">
+  <div class="cartao"><span>Faturamento (entregues)</span><b>{{ faturamento|moeda }}</b></div>
+  <div class="cartao"><span>Clientes</span><b>{{ total_clientes }}</b></div>
+</div>
+
+<h2>Ordens por status</h2>
+<div class="cartao grafico">
+  {% for nome, quantidade in por_status.items() %}
+  <a class="barra" href="{{ url_for('ordens.listar', status=nome) }}" title="{{ nome }}: {{ quantidade }}">
+    <span>{{ nome }}</span>
+    <span class="trilho"><i style="width: {{ (quantidade / maior_status * 100)|round(1) }}%"></i></span>
+    <b>{{ quantidade }}</b>
+  </a>
+  {% endfor %}
+</div>
+
+<h2>Faturamento por mês de abertura</h2>
+<div class="cartao grafico">
+  {% for mes, soma in por_mes %}
+  <div class="barra" title="{{ mes }}: {{ soma|moeda }}">
+    <span>{{ mes }}</span>
+    <span class="trilho"><i style="width: {{ (soma / maior_mes * 100)|round(1) }}%"></i></span>
+    <b>{{ soma|moeda }}</b>
+  </div>
+  {% else %}
+  <p>Nenhuma ordem entregue ainda.</p>
+  {% endfor %}
+</div>
+
+<h2>Estoque baixo</h2>
+<ul class="cartao">
+  {% for p in estoque_baixo %}
+  <li>{{ p.nome }}: {{ p.estoque }} em estoque (mínimo {{ p.estoque_minimo }})</li>
+  {% else %}
+  <li>Tudo em ordem.</li>
+  {% endfor %}
+</ul>
+
+<h2>Últimas ordens</h2>
+{% with lista = recentes %}{% include "_tabela_ordens.html" %}{% endwith %}
+{% endblock %}

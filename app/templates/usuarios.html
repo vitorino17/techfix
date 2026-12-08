@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block titulo %}Usuários{% endblock %}
+{% block conteudo %}
+<h1>Usuários</h1>
+<div class="rolagem">
+<table>
+  <tr><th>Nome</th><th>E-mail</th><th>Perfil</th><th>Ações</th></tr>
+  {% for u in usuarios %}
+  <tr>
+    <td>{{ u.nome }}</td><td>{{ u.email }}</td><td>{{ papeis.get(u.papel, u.papel) }}</td>
+    <td class="acoes">
+      {% if u.id != g.usuario.id %}
+      <form method="post" action="{{ url_for('auth.excluir_usuario', id=u.id) }}" data-confirmar="Excluir este usuário?">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button class="perigo">Excluir</button>
+      </form>
+      {% else %}(você){% endif %}
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+</div>
+
+<form method="post" class="cartao estreito">
+  <h2>Novo usuário</h2>
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <label>Nome <input name="nome" value="{{ request.form.nome }}" required></label>
+  <label>E-mail <input type="email" name="email" value="{{ request.form.email }}" autocomplete="off" required></label>
+  <label>Senha inicial (mín. 10 caracteres, com letras e números)
+    <input type="password" name="senha" minlength="10" maxlength="128" autocomplete="new-password" required></label>
+  <label>Perfil
+    <select name="papel" required>
+      {% for valor, nome in papeis.items() %}<option value="{{ valor }}">{{ nome }}</option>{% endfor %}
+    </select>
+  </label>
+  <button>Criar usuário</button>
+</form>
+{% endblock %}
