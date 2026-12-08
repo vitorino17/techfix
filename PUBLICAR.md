@@ -45,6 +45,10 @@ As tabelas são criadas sozinhas quando o site liga.
      números). Use uma senha que você **não usa em nenhum outro lugar**.
 4. Confirme e espere terminar. O Render mostra o link do site.
 
+Se o Render não aceitar o `_` no nome (acontece com alguns teclados de celular),
+use os nomes sem ele: `SECRETKEY`, `ADMINEMAIL`, `ADMINPASSWORD`, `SEEDDEMO`
+e `DATABASEURL`. O TechFix aceita as duas formas.
+
 Entre com o e-mail e a senha que você definiu. Depois de entrar, você pode
 trocar a senha em **Minha senha**; a variável `ADMIN_PASSWORD` só é usada
 para criar o administrador na primeira vez.

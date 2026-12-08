@@ -15,11 +15,11 @@ NO_SERVIDOR = bool(os.environ.get("RENDER"))
 
 def _chave_secreta(pasta):
     """Usa SECRET_KEY do ambiente ou gera uma e guarda em instance/."""
-    if os.environ.get("SECRET_KEY"):
-        return os.environ["SECRET_KEY"]
+    if utils.ambiente("SECRET_KEY"):
+        return utils.ambiente("SECRET_KEY")
     if NO_SERVIDOR:
         # No servidor a chave precisa vir do ambiente; um arquivo local se perderia
-        raise RuntimeError("Defina a variável de ambiente SECRET_KEY.")
+        raise RuntimeError("Defina a variável de ambiente SECRET_KEY (ou SECRETKEY).")
     arquivo = Path(pasta) / "secret_key"
     if not arquivo.exists():
         arquivo.write_text(secrets.token_hex(32))
@@ -47,7 +47,7 @@ def create_app(config=None):
     app.config.from_mapping(
         SECRET_KEY=_chave_secreta(app.instance_path),
         DATABASE=os.path.join(app.instance_path, "techfix.sqlite"),
-        DATABASE_URL=os.environ.get("DATABASE_URL"),
+        DATABASE_URL=utils.ambiente("DATABASE_URL") or None,
         SESSION_COOKIE_HTTPONLY=True,  # JavaScript não lê o cookie de sessão
         SESSION_COOKIE_SAMESITE="Lax",
         SESSION_COOKIE_SECURE=NO_SERVIDOR,  # cookie só trafega por HTTPS

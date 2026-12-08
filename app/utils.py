@@ -1,4 +1,5 @@
 """Funções de apoio. Valores em dinheiro são guardados em centavos (inteiros)."""
+import os
 import re
 from datetime import datetime, timedelta
 from decimal import Decimal
@@ -53,3 +54,15 @@ def erro_senha(senha):
     if not re.search(r"[A-Za-z]", senha) or not re.search(r"[0-9]", senha):
         return "A senha precisa ter letras e números."
     return None
+
+
+def ambiente(nome, padrao=""):
+    """Lê uma variável de ambiente aceitando o nome com ou sem '_'.
+
+    Ex.: ADMIN_EMAIL ou ADMINEMAIL. Alguns teclados de celular atrapalham o '_'.
+    """
+    for chave in (nome, nome.replace("_", "")):
+        valor = os.environ.get(chave, "").strip()
+        if valor:
+            return valor
+    return padrao

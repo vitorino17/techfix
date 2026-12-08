@@ -13,7 +13,7 @@ import click
 from flask import current_app, g
 from werkzeug.security import check_password_hash, generate_password_hash
 
-from .utils import erro_senha
+from .utils import ambiente, erro_senha
 
 
 class Banco:
@@ -218,14 +218,14 @@ def criar_admin_command(nome, email, senha):
 
 def admin_do_ambiente():
     """No servidor, cria o administrador a partir de ADMIN_EMAIL e ADMIN_PASSWORD."""
-    email = os.environ.get("ADMIN_EMAIL", "").strip().lower()
-    senha = os.environ.get("ADMIN_PASSWORD", "")
+    email = ambiente("ADMIN_EMAIL").lower()
+    senha = ambiente("ADMIN_PASSWORD")
     if not email or not senha:
         return
     if get_db().execute("SELECT id FROM usuarios WHERE email = ?", (email,)).fetchone():
         return
     if erro_senha(senha):
-        raise RuntimeError(f"ADMIN_PASSWORD fraca: {erro_senha(senha)}")
+        raise RuntimeError(f"ADMIN_PASSWORD (ou ADMINPASSWORD) fraca: {erro_senha(senha)}")
     criar_admin("Administrador", email, senha)
 
 
@@ -236,5 +236,5 @@ def init_app(app):
     with app.app_context():
         init_db()
         admin_do_ambiente()
-        if os.environ.get("SEED_DEMO") == "1":
+        if ambiente("SEED_DEMO") == "1":
             popular()
